@@ -72,15 +72,14 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── Lightbox ── */
   const lightbox = document.querySelector('.lightbox');
   if (lightbox) {
-    document.querySelectorAll('.gallery-item').forEach(item => {
-      item.addEventListener('click', () => {
-        const img = item.querySelector('img');
-        if (img) {
-          lightbox.querySelector('img').src = img.src;
-          lightbox.querySelector('img').alt = img.alt;
-          lightbox.classList.add('active');
-        }
-      });
+    // Delegación: las imágenes de la galería se crean después, desde CONFIG
+    document.addEventListener('click', (e) => {
+      const img = e.target.closest('.gallery-item')?.querySelector('img');
+      if (img) {
+        lightbox.querySelector('img').src = img.src;
+        lightbox.querySelector('img').alt = img.alt;
+        lightbox.classList.add('active');
+      }
     });
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox || e.target.closest('.lightbox-close')) {
@@ -91,14 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'Escape') lightbox.classList.remove('active');
     });
   }
-
-  /* ── Service Detail Toggle ── */
-  document.querySelectorAll('.service-detail-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const details = card.querySelector('.details');
-      if (details) details.classList.toggle('open');
-    });
-  });
 
   /* ── Contact Form ── */
   const contactForm = document.getElementById('contact-form');
@@ -143,6 +134,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ── Enlaces de WhatsApp desde CONFIG ──
+     Uso: <a data-wa-message="Texto del mensaje">. Sin texto usa CONFIG.whatsapp.message */
+  document.querySelectorAll('[data-wa-message]').forEach(a => {
+    const msg = a.dataset.waMessage || CONFIG.whatsapp.message;
+    a.href = `https://wa.me/${CONFIG.whatsapp.number}?text=${encodeURIComponent(msg)}`;
+  });
+
   /* ── Populate dynamic content from CONFIG ── */
   populatePageContent();
 });
@@ -160,7 +158,7 @@ function buildNavigation() {
   navContainer.innerHTML = `
     <div class="container">
       <a href="index.html" class="nav-logo" aria-label="${CONFIG.business.name}">
-        <img src="assets/images/logoHowl.png" alt="${CONFIG.business.name} logo" class="nav-logo-img">
+        <img src="${CONFIG.business.logo}" alt="${CONFIG.business.name} logo" class="nav-logo-img">
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
         ${linksHTML}
@@ -203,7 +201,7 @@ function buildFooter() {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <div class="footer-logo"><img src="assets/images/logoHowl.png" alt="${CONFIG.business.name} logo" class="footer-logo-img"></div>
+          <div class="footer-logo"><img src="${CONFIG.business.logo}" alt="${CONFIG.business.name} logo" class="footer-logo-img"></div>
           <p class="footer-desc">${CONFIG.business.description}</p>
           <div class="footer-social">${socialHTML}</div>
         </div>
@@ -236,11 +234,18 @@ function buildFooter() {
     </div>`;
 }
 
+/* ── Oculta el elemento (o su sección) cuando la lista de CONFIG está vacía ── */
+function hideIfEmpty(list, el) {
+  if (list && list.length) return false;
+  if (el) el.style.display = 'none';
+  return true;
+}
+
 /* ── Populate page‑specific content ── */
 function populatePageContent() {
   // Stats
   const statsContainer = document.getElementById('stats-items');
-  if (statsContainer) {
+  if (statsContainer && !hideIfEmpty(CONFIG.stats, statsContainer)) {
     statsContainer.innerHTML = CONFIG.stats.map((s, i) => `
       ${i > 0 ? '<div class="stats-divider"></div>' : ''}
       <div class="stat-item"><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div></div>
@@ -272,7 +277,7 @@ function populatePageContent() {
 
   // Testimonials
   const testGrid = document.getElementById('testimonials-grid');
-  if (testGrid) {
+  if (testGrid && !hideIfEmpty(CONFIG.testimonials, testGrid.closest('section'))) {
     testGrid.innerHTML = CONFIG.testimonials.map((t, i) => `
       <div class="testimonial-card reveal reveal-delay-${(i % 4) + 1}">
         <div class="testimonial-stars">${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</div>
@@ -287,7 +292,7 @@ function populatePageContent() {
 
   // Gallery
   const galleryGrid = document.getElementById('gallery-grid');
-  if (galleryGrid) {
+  if (galleryGrid && !hideIfEmpty(CONFIG.gallery, galleryGrid.closest('section'))) {
     galleryGrid.innerHTML = CONFIG.gallery.map(g => `
       <div class="gallery-item reveal">
         <img src="${g.src}" alt="${g.alt}" loading="lazy" onerror="this.style.background='var(--surface)'; this.alt='Imagen no disponible';">
@@ -322,7 +327,7 @@ function populatePageContent() {
       <div class="values-list reveal">${CONFIG.about.values.map(v => `<span>${v}</span>`).join('')}</div>`;
   }
   const teamGrid = document.getElementById('team-grid');
-  if (teamGrid) {
+  if (teamGrid && !hideIfEmpty(CONFIG.about.team, teamGrid.closest('section'))) {
     teamGrid.innerHTML = CONFIG.about.team.map((m, i) => `
       <div class="team-card reveal reveal-delay-${i + 1}">
         <div class="photo team-photo-placeholder">

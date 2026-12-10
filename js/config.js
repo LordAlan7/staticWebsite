@@ -9,10 +9,10 @@ const CONFIG = {
 
   /* ── Información general del negocio ── */
   business: {
-    name: "VÉLA",
+    name: "HOWL",
     tagline: "Soluciones Profesionales · Resultados Excepcionales",
-    description: "Ofrecemos servicios de primera calidad para hacer crecer tu negocio. Confía en expertos con más de 15 años de experiencia.",
-    logo: "assets/images/logo.svg",
+    description: "Páginas web y atención automática por WhatsApp para negocios de Durango.",
+    logo: "assets/images/logoHowl.png",
     year: 2026,
   },
 
@@ -32,21 +32,21 @@ const CONFIG = {
 
   /* ── WhatsApp ── */
   whatsapp: {
-    number: "521234567890",       // Número con código de país, sin + ni espacios
-    message: "¡Hola! Vi su sitio web y me gustaría obtener más información sobre sus servicios.",
+    number: "526183716204",       // Número con código de país, sin + ni espacios
+    message: "Hola, vi su sitio web y me gustaría obtener más información sobre sus servicios.",
   },
 
   /* ── Google Maps ── */
   maps: {
-    embedQuery: "Centro+Histórico,Ciudad+de+México",
+    embedQuery: "Durango, Durango, México",
     zoom: 15,
   },
 
   /* ── Redes sociales ── */
   social: {
-    facebook: "https://facebook.com/tu-negocio",
-    instagram: "https://instagram.com/tu-negocio",
-    tiktok: "https://tiktok.com/@tu-negocio",
+    facebook: "",       // Pega aquí tus enlaces reales; vacío = se oculta
+    instagram: "",
+    tiktok: "",
     twitter: "",      // Dejar vacío para ocultar
     linkedin: "",
     youtube: "",
@@ -54,9 +54,9 @@ const CONFIG = {
 
   /* ── Contacto ── */
   contact: {
-    email: "contacto@tunegocio.com",
-    phone: "+52 55 1234 5678",
-    address: "Av. Principal #123, Colonia Centro, Ciudad de México, CP 06000",
+    email: "morealan07@gmail.com",
+    phone: "+52 618 371 6204",
+    address: "Durango, Durango, México",
     hours: "Lunes a Viernes: 9:00 – 18:00 | Sábado: 10:00 – 14:00",
     formspreeId: "xjkvqzlp",     // ID de Formspree para el formulario
   },
@@ -76,12 +76,8 @@ const CONFIG = {
     cta: { text: "Explorar Servicios", href: "#servicios-preview", icon: "→" },
   },
 
-  /* ── Estadísticas ── */
-  stats: [
-    { value: "200+", label: "Proyectos Entregados" },
-    { value: "99%", label: "Clientes Satisfechos" },
-    { value: "15+", label: "Años de Experiencia" },
-  ],
+  /* ── Estadísticas ── (solo datos reales; vacío = la sección no se muestra) */
+  stats: [],
 
   /* ── Servicios ── */
   services: [
@@ -137,33 +133,9 @@ const CONFIG = {
     { icon: "🤝", title: "Trato Personal", description: "Acompañamiento cercano en cada paso del proceso para tu total satisfacción." },
   ],
 
-  /* ── Testimonios ── */
-  testimonials: [
-    {
-      name: "María García",
-      role: "Dueña de Café Aroma",
-      text: "Transformaron completamente la imagen de mi cafetería. Ahora recibo el triple de clientes gracias a su estrategia digital.",
-      rating: 5,
-    },
-    {
-      name: "Carlos Mendoza",
-      role: "Director de TechStart",
-      text: "Profesionalismo y creatividad en cada detalle. El sitio web que nos crearon superó todas nuestras expectativas.",
-      rating: 5,
-    },
-    {
-      name: "Ana Rodríguez",
-      role: "Fundadora de Bella Estética",
-      text: "Desde que implementaron nuestra estrategia de marketing, nuestras reservaciones en línea aumentaron un 200%.",
-      rating: 5,
-    },
-    {
-      name: "Roberto Sánchez",
-      role: "Gerente de AutoPro",
-      text: "Excelente servicio y atención personalizada. Son socios estratégicos para cualquier negocio que quiera crecer.",
-      rating: 4,
-    },
-  ],
+  /* ── Testimonios ── (solo reseñas reales; vacío = la sección no se muestra)
+     Formato: { name: "Nombre", role: "Negocio", text: "Reseña", rating: 5 } */
+  testimonials: [],
 
   /* ── Galería de fotos ── */
   gallery: [
@@ -175,14 +147,10 @@ const CONFIG = {
 
   /* ── Nosotros ── */
   about: {
-    history: "Con más de 15 años de experiencia, nos hemos consolidado como líderes en soluciones integrales para pequeños y medianos negocios. Nuestra pasión por la innovación y el compromiso con la excelencia nos han permitido transformar más de 200 negocios en historias de éxito.",
+    history: "HOWL es un proyecto nuevo de Durango que ayuda a negocios locales a tener presencia digital: páginas web profesionales, perfil de Google y atención por WhatsApp. Trabajamos de cerca con cada cliente, con soporte en español y por WhatsApp.",
     mission: "Empoderar a los pequeños negocios con herramientas digitales de primer nivel, haciéndolas accesibles y efectivas para impulsar su crecimiento sostenible.",
     vision: "Ser el socio estratégico preferido de los emprendedores, reconocidos por nuestra calidad, innovación y el impacto positivo en cada negocio que acompañamos.",
-    team: [
-      { name: "Alejandro Reyes", role: "Director General", photo: "assets/images/team-1.jpg" },
-      { name: "Laura Méndez", role: "Directora Creativa", photo: "assets/images/team-2.jpg" },
-      { name: "Daniel Torres", role: "Líder de Desarrollo", photo: "assets/images/team-3.jpg" },
-    ],
+    team: [],   // Vacío = la sección de equipo no se muestra
     values: [
       "Innovación Constante",
       "Compromiso con el Cliente",
@@ -200,8 +168,8 @@ const CONFIG = {
 
   /* ── SEO ── */
   seo: {
-    siteUrl: "https://www.tunegocio.com",
-    ogImage: "assets/images/og-image.jpg",
+    siteUrl: "https://lordalan7.github.io/staticWebsite/",
+    ogImage: "assets/images/howlLogo2.jpeg",
     keywords: "servicios profesionales, consultoría, diseño web, marketing digital, pequeños negocios",
   },
 };

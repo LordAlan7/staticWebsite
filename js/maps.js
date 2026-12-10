@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('google-map');
   if (!container || !CONFIG.maps.embedQuery) return;
 
-  const src = `https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${encodeURIComponent(CONFIG.maps.embedQuery)}&zoom=${CONFIG.maps.zoom}`;
+  // Mapa sin clave de API: no expone credenciales ni requiere facturación en Google Cloud
+  const src = `https://maps.google.com/maps?q=${encodeURIComponent(CONFIG.maps.embedQuery)}&z=${CONFIG.maps.zoom}&output=embed`;
 
   container.innerHTML = `
     <div class="map-container">

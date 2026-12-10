@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contacto — HOWL</title>
-  <meta name="description" content="Ponte en contacto con VÉLA. Formulario, teléfono, email, ubicación en mapa y redes sociales.">
-  <meta property="og:title" content="Contacto — VÉLA">
+  <meta name="description" content="Ponte en contacto con HOWL. Formulario, teléfono, email, ubicación en mapa y redes sociales.">
+  <meta property="og:title" content="Contacto — HOWL">
   <meta property="og:description" content="Contáctanos y transforma tu negocio hoy.">
   <link rel="icon" type="image/png" href="assets/images/logoHowl.png">
   <link rel="stylesheet" href="css/styles.css">
@@ -39,7 +39,7 @@
             </div>
             <div class="form-group">
               <label for="phone">Teléfono (opcional)</label>
-              <input type="tel" id="phone" name="phone" placeholder="+52 55 0000 0000">
+              <input type="tel" id="phone" name="phone" placeholder="+52 618 000 0000">
             </div>
             <div class="form-group">
               <label for="subject">Asunto *</label>
@@ -59,19 +59,19 @@
             <h3 style="margin-bottom:2rem;">Información de Contacto</h3>
             <div class="contact-info-item">
               <div class="contact-info-icon">📍</div>
-              <div><h4>Dirección</h4><p id="contact-address">Av. Principal #123, Colonia Centro, Ciudad de México, CP 06000</p></div>
+              <div><h4>Dirección</h4><p id="contact-address"></p></div>
             </div>
             <div class="contact-info-item">
               <div class="contact-info-icon">📞</div>
-              <div><h4>Teléfono</h4><p id="contact-phone">+52 55 1234 5678</p></div>
+              <div><h4>Teléfono</h4><p id="contact-phone"></p></div>
             </div>
             <div class="contact-info-item">
               <div class="contact-info-icon">✉️</div>
-              <div><h4>Email</h4><p id="contact-email">contacto@tunegocio.com</p></div>
+              <div><h4>Email</h4><p id="contact-email"></p></div>
             </div>
             <div class="contact-info-item">
               <div class="contact-info-icon">🕐</div>
-              <div><h4>Horario</h4><p id="contact-hours">Lunes a Viernes: 9:00 – 18:00</p></div>
+              <div><h4>Horario</h4><p id="contact-hours"></p></div>
             </div>
             <!-- Social Links -->
             <div style="margin-top:2rem;">
@@ -116,6 +116,7 @@
         socialEl.innerHTML = Object.entries(CONFIG.social).filter(([,u])=>u).map(([p,u])=>
           `<a href="${u}" target="_blank" rel="noopener noreferrer" aria-label="${p}">${icons[p]||p[0]}</a>`
         ).join('');
+        if (!socialEl.innerHTML) socialEl.parentElement.style.display = 'none';
       }
     });
   </script>
