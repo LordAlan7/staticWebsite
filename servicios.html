@@ -4,52 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Servicios — HOWL</title>
-  <meta name="description" content="Conoce nuestros servicios profesionales: consultoría, diseño, desarrollo web y marketing digital para tu negocio.">
+  <meta name="description" content="Páginas web, perfil de Google y atención por WhatsApp para negocios de Durango.">
+  <!-- Vista previa al compartir el enlace (WhatsApp, Facebook): debe ir escrita aquí -->
   <meta property="og:title" content="Servicios — HOWL">
-  <meta property="og:description" content="Servicios profesionales integrales para impulsar tu negocio.">
+  <meta property="og:description" content="Páginas web, perfil de Google y atención por WhatsApp para negocios de Durango.">
+  <meta property="og:image" content="https://lordalan7.github.io/staticWebsite/assets/images/howlLogo2.jpeg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lordalan7.github.io/staticWebsite/servicios.html">
   <link rel="icon" type="image/png" href="assets/images/logoHowl.png">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="plantilla/css/styles.css">
 </head>
-<body>
+<body data-page="servicios">
+  <!-- Todo el contenido se genera desde config.js (sección "pages.servicios") -->
   <header class="navbar" id="main-nav" role="banner"></header>
-
-  <section class="page-hero">
-    <div class="container">
-      <span class="subtitle reveal">Lo que hacemos</span>
-      <h1 class="reveal">Nuestros <span class="text-gradient">Servicios</span></h1>
-      <p class="reveal">Soluciones integrales diseñadas para llevar tu negocio al siguiente nivel.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="services-page-grid" id="services-page-grid">
-        <!-- Populated by main.js -->
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-section">
-    <div class="container">
-      <h2 class="reveal">¿Interesado en algún servicio?</h2>
-      <p class="reveal">Contáctanos para una cotización personalizada sin compromiso.</p>
-      <div class="reveal">
-        <a href="contacto.html" class="btn btn-outline">Solicitar Cotización →</a>
-      </div>
-    </div>
-  </section>
-
+  <main id="page"></main>
   <footer class="footer" id="main-footer" role="contentinfo"></footer>
-  <div id="whatsapp-float"></div>
-  <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">↑</button>
-  <div class="cookie-banner" id="cookie-banner" role="alert">
-    <div class="cookie-inner">
-      <p>🍪 Utilizamos cookies para mejorar tu experiencia en nuestro sitio web.</p>
-      <div class="cookie-btns"><button class="cookie-accept">Aceptar</button><button class="cookie-reject">Rechazar</button></div>
-    </div>
-  </div>
-  <script src="js/config.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/whatsapp.js"></script>
+
+  <script src="config.js"></script>
+  <script src="plantilla/js/whatsapp.js"></script>
+  <script src="plantilla/js/maps.js"></script>
+  <script src="plantilla/js/main.js"></script>
 </body>
 </html>

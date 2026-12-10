@@ -5,184 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HOWL — Páginas web y WhatsApp para negocios de Durango</title>
   <meta name="description" content="Páginas web profesionales, perfil de Google y atención por WhatsApp para negocios de Durango.">
-  <meta name="keywords" content="servicios profesionales, consultoría, diseño web, marketing digital, pequeños negocios">
-  <!-- Open Graph -->
+  <!-- Vista previa al compartir el enlace (WhatsApp, Facebook): debe ir escrita aquí -->
   <meta property="og:title" content="HOWL — Páginas web y WhatsApp para negocios de Durango">
-  <meta property="og:description" content="Páginas web profesionales y atención por WhatsApp para negocios de Durango.">
+  <meta property="og:description" content="Páginas web profesionales, perfil de Google y atención por WhatsApp para negocios de Durango.">
   <meta property="og:image" content="https://lordalan7.github.io/staticWebsite/assets/images/howlLogo2.jpeg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lordalan7.github.io/staticWebsite/">
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/logoHowl.png">
-  <!-- CSS -->
-  <link rel="stylesheet" href="css/styles.css">
-  <!-- JSON-LD Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "HOWL",
-    "description": "Páginas web y atención automática por WhatsApp para negocios de Durango.",
-    "telephone": "+52 618 371 6204",
-    "email": "morealan07@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Durango",
-      "addressRegion": "Durango",
-      "addressCountry": "MX"
-    },
-    "url": "https://lordalan7.github.io/staticWebsite/",
-    "image": "https://lordalan7.github.io/staticWebsite/assets/images/howlLogo2.jpeg"
-  }
-  </script>
+  <link rel="stylesheet" href="plantilla/css/styles.css">
 </head>
-<body>
-  <!-- ═══ NAVBAR ═══ -->
+<body data-page="index">
+  <!-- Todo el contenido se genera desde config.js (sección "pages.index") -->
   <header class="navbar" id="main-nav" role="banner"></header>
-
-  <!-- ═══ HERO ═══ -->
-  <section class="hero" id="hero">
-    <div class="container">
-      <div class="hero-content">
-        <p class="hero-subtitle subtitle">/ Diseño Web · Para Negocios Locales</p>
-        <h1>DESARROLLO DE<br>PÁGINAS WEB<br>PARA TU NEGOCIO</h1>
-        <!-- Feature highlights -->
-        <div class="hero-features">
-          <div class="hero-feature-item">✦ Diseño web profesional</div>
-          <div class="hero-feature-item">📱 Optimizado para celular</div>
-          <div class="hero-feature-item">💬 Botón directo a WhatsApp</div>
-          <div class="hero-feature-item">⚡ Entrega rápida</div>
-        </div>
-        <div class="hero-cta">
-          <a href="contacto.html" data-wa-message="Hola, quiero solicitar una página web" target="_blank" rel="noopener" class="btn btn-whatsapp" id="hero-cta">
-            Solicitar página web <span>→</span>
-          </a>
-          <a href="#servicios-preview" class="btn btn-outline" id="hero-explore">
-            Explorar Servicios
-          </a>
-        </div>
-      </div>
-      <div class="hero-image">
-        <video autoplay muted loop playsinline class="hero-video">
-          <source src="assets/videos/light_under_water.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ STATS BAR ═══ -->
-  <div class="stats-bar" style="background: var(--gradient-hero); padding-bottom: 4rem;">
-    <div class="container">
-      <div class="stats-tagline">
-        <div class="stats-circle">
-          <span style="padding:0 12px;">INICIA EL CAMINO</span>
-          <div class="stats-circle-arrow">↗</div>
-        </div>
-        <p>Negocios que <em>respiran confianza, estilo y resultados,</em> donde cada detalle refleja excelencia.</p>
-      </div>
-      <div class="stats-card" id="stats-items">
-        <!-- Populated by main.js -->
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ SERVICES PREVIEW ═══ -->
-  <section class="section services-preview" id="servicios-preview">
-    <div class="container">
-      <div class="section-header">
-        <span class="subtitle reveal">Nuestros Servicios</span>
-        <h2 class="reveal">Soluciones <span class="text-gradient">Integrales</span></h2>
-        <p class="reveal">Ofrecemos un portafolio completo de servicios diseñados para impulsar cada aspecto de tu negocio.</p>
-      </div>
-      <div class="services-grid" id="services-preview-grid">
-        <!-- Populated by main.js -->
-      </div>
-      <div style="text-align:center; margin-top:3rem;" class="reveal">
-        <a href="servicios.html" class="btn btn-primary">Ver todos los servicios →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ WHY US ═══ -->
-  <section class="section why-us" id="por-que">
-    <div class="container">
-      <div class="section-header">
-        <span class="subtitle reveal">¿Por Qué Elegirnos?</span>
-        <h2 class="reveal">La Diferencia <span class="text-gradient">HOWL</span></h2>
-        <p class="reveal">Nos distinguimos por nuestro compromiso con la excelencia y la satisfacción total de nuestros clientes.</p>
-      </div>
-      <div class="why-grid" id="why-grid">
-        <!-- Populated by main.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ TESTIMONIALS ═══ -->
-  <section class="section testimonials" id="testimonios">
-    <div class="container">
-      <div class="section-header">
-        <span class="subtitle reveal">Testimonios</span>
-        <h2 class="reveal">Lo que Dicen Nuestros Clientes</h2>
-        <p class="reveal">La confianza de nuestros clientes es nuestro mayor activo.</p>
-      </div>
-      <div class="testimonials-grid" id="testimonials-grid">
-        <!-- Populated by main.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ GALLERY ═══ -->
-  <section class="section gallery" id="galeria">
-    <div class="container">
-      <div class="section-header">
-        <span class="subtitle reveal">Galería</span>
-        <h2 class="reveal">Nuestro <span class="text-gradient">Trabajo</span></h2>
-        <p class="reveal">Una muestra visual de los proyectos y experiencias que nos definen.</p>
-      </div>
-      <div class="gallery-grid" id="gallery-grid">
-        <!-- Populated by main.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ CTA FINAL ═══ -->
-  <section class="cta-section" id="cta-final">
-    <div class="container">
-      <h2 class="reveal">¿Listo para tener tu Página Web?</h2>
-      <p class="reveal">Solicita tu página web profesional hoy. Diseño moderno, optimizado para celular y con entrega rápida.</p>
-      <div class="reveal">
-        <a href="contacto.html" data-wa-message="Hola, quiero solicitar una página web" target="_blank" rel="noopener" class="btn btn-whatsapp" id="cta-contact">Solicitar más información →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ FOOTER ═══ -->
+  <main id="page"></main>
   <footer class="footer" id="main-footer" role="contentinfo"></footer>
 
-  <!-- ═══ FLOATING ELEMENTS ═══ -->
-  <div id="whatsapp-float"></div>
-  <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">↑</button>
-
-  <!-- ═══ LIGHTBOX ═══ -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-label="Vista ampliada de imagen">
-    <button class="lightbox-close" aria-label="Cerrar">✕</button>
-    <img src="" alt="">
-  </div>
-
-  <!-- ═══ COOKIE BANNER ═══ -->
-  <div class="cookie-banner" id="cookie-banner" role="alert">
-    <div class="cookie-inner">
-      <p>🍪 Utilizamos cookies para mejorar tu experiencia en nuestro sitio web.</p>
-      <div class="cookie-btns">
-        <button class="cookie-accept">Aceptar</button>
-        <button class="cookie-reject">Rechazar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Scripts -->
-  <script src="js/config.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/whatsapp.js"></script>
+  <script src="config.js"></script>
+  <script src="plantilla/js/whatsapp.js"></script>
+  <script src="plantilla/js/maps.js"></script>
+  <script src="plantilla/js/main.js"></script>
 </body>
 </html>

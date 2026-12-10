@@ -1,13 +1,12 @@
 /**
- * WhatsApp Floating Button
+ * Botón flotante de WhatsApp.
+ * main.js lo llama con la configuración y lo agrega a la página.
  */
-document.addEventListener('DOMContentLoaded', () => {
-  const container = document.getElementById('whatsapp-float');
-  if (!container || !CONFIG.whatsapp.number) return;
-
-  const url = `https://wa.me/${CONFIG.whatsapp.number}?text=${encodeURIComponent(CONFIG.whatsapp.message)}`;
-
-  container.innerHTML = `
+function renderWhatsAppFloat(config) {
+  const wa = config.whatsapp || {};
+  if (!wa.number) return '';
+  const url = `https://wa.me/${wa.number}?text=${encodeURIComponent(wa.message || '')}`;
+  return `
     <a href="${url}" target="_blank" rel="noopener noreferrer" class="whatsapp-float"
        aria-label="Contactar por WhatsApp" title="Contactar por WhatsApp">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -15,4 +14,4 @@ document.addEventListener('DOMContentLoaded', () => {
         <path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.106 1.519 5.834L.054 23.365a.4.4 0 0 0 .487.494l5.666-1.393A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.82a9.82 9.82 0 0 1-5.28-1.537l-.378-.228-3.363.827.88-3.289-.25-.395A9.792 9.792 0 0 1 2.18 12 9.82 9.82 0 0 1 12 2.18 9.82 9.82 0 0 1 21.82 12 9.82 9.82 0 0 1 12 21.82z"/>
       </svg>
     </a>`;
-});
+}

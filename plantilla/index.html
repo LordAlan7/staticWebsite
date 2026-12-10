@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" data-template>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- El título y la descripción se toman de config.js al cargar.
+       Los de aquí se usan en la vista previa al compartir el enlace por WhatsApp o Facebook:
+       nuevo-cliente.ps1 los llena con -Titulo y -Descripcion. -->
+  <title data-campo="titulo">Plantilla de sitio web para negocios — HOWL</title>
+  <meta name="description" data-campo="descripcion" content="Sitio web de ejemplo para negocios locales, hecho por HOWL.">
+  <meta property="og:title" data-campo="titulo" content="Plantilla de sitio web para negocios — HOWL">
+  <meta property="og:description" data-campo="descripcion" content="Sitio web de ejemplo para negocios locales, hecho por HOWL.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Todo el contenido se genera desde config.js -->
+  <header class="navbar" id="main-nav" role="banner"></header>
+  <main id="page"></main>
+  <footer class="footer" id="main-footer" role="contentinfo"></footer>
+
+  <script src="config.js"></script>
+  <!-- demo:start — Permite ver los presets: index.html?demo=dental | clinica | inmobiliaria.
+       nuevo-cliente.ps1 quita este bloque. -->
+  <script>
+    (function () {
+      var preset = new URLSearchParams(location.search).get('demo');
+      if (!/^[a-z-]+$/.test(preset || '')) return;
+      window.CONFIG_PENDING = true;
+      var s = document.createElement('script');
+      s.src = 'presets/' + preset + '.js';
+      s.onload = s.onerror = function () {
+        window.CONFIG_PENDING = false;
+        document.dispatchEvent(new Event('config:ready'));
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
+  <!-- demo:end -->
+  <script src="js/whatsapp.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
