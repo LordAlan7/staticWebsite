@@ -62,7 +62,12 @@ window.CONFIG = {
     subtitle: "/ Clínica médica · Durango, Dgo.",
     title: "ATENCIÓN MÉDICA\nCERCANA Y\n[A TIEMPO]",
     text: "Consulta general y especialidades en un solo lugar. Agenda por WhatsApp, sin filas ni llamadas.",
-    features: ["🩺 Consulta general", "👩‍⚕️ Especialistas", "🧪 Estudios", "💬 Citas por WhatsApp"],
+    features: [
+      { icon: "stethoscope", text: "Consulta general" },
+      { icon: "users", text: "Especialistas" },
+      { icon: "flask-conical", text: "Estudios" },
+      { icon: "message-circle", text: "Citas por WhatsApp" },
+    ],
     buttons: [
       { text: "Agendar consulta →", whatsapp: "Hola, quiero agendar una consulta." },
       { text: "Ver especialidades", href: "#servicios", style: "outline" },
@@ -78,12 +83,12 @@ window.CONFIG = {
     text: "Pregunta por disponibilidad y costos por WhatsApp.",
     href: "#servicios",
     items: [
-      { icon: "🩺", title: "Medicina general", price: "", description: "Consulta, diagnóstico y seguimiento para toda la familia." },
-      { icon: "👶", title: "Pediatría", price: "", description: "Control de niño sano, vacunas y enfermedades de la infancia." },
-      { icon: "🤰", title: "Ginecología", price: "", description: "Revisión, control prenatal y salud de la mujer." },
-      { icon: "🍎", title: "Nutrición", price: "", description: "Planes de alimentación para bajar de peso o controlar enfermedades." },
-      { icon: "🧪", title: "Laboratorio", price: "", description: "Toma de muestras y estudios de rutina." },
-      { icon: "🧠", title: "Psicología", price: "", description: "Terapia individual, de pareja y familiar." },
+      { icon: "stethoscope", title: "Medicina general", price: "", description: "Consulta, diagnóstico y seguimiento para toda la familia." },
+      { icon: "baby", title: "Pediatría", price: "", description: "Control de niño sano, vacunas y enfermedades de la infancia." },
+      { icon: "heart-pulse", title: "Ginecología", price: "", description: "Revisión, control prenatal y salud de la mujer." },
+      { icon: "apple", title: "Nutrición", price: "", description: "Planes de alimentación para bajar de peso o controlar enfermedades." },
+      { icon: "flask-conical", title: "Laboratorio", price: "", description: "Toma de muestras y estudios de rutina." },
+      { icon: "brain", title: "Psicología", price: "", description: "Terapia individual, de pareja y familiar." },
     ],
   },
 
@@ -91,10 +96,10 @@ window.CONFIG = {
     subtitle: "¿Por qué con nosotros?",
     title: "Tu consulta, [sin complicaciones]",
     items: [
-      { icon: "💬", title: "Citas por WhatsApp", description: "Agenda, cambia o cancela tu cita con un mensaje." },
-      { icon: "⏰", title: "Recordatorios", description: "Te avisamos un día antes de tu consulta." },
-      { icon: "🏥", title: "Todo en un lugar", description: "Consulta, especialistas y estudios en la misma clínica." },
-      { icon: "📍", title: "En Durango", description: "Ubicación accesible y horario amplio." },
+      { icon: "message-circle", title: "Citas por WhatsApp", description: "Agenda, cambia o cancela tu cita con un mensaje." },
+      { icon: "alarm-clock", title: "Recordatorios", description: "Te avisamos un día antes de tu consulta." },
+      { icon: "hospital", title: "Todo en un lugar", description: "Consulta, especialistas y estudios en la misma clínica." },
+      { icon: "map-pin", title: "En Durango", description: "Ubicación accesible y horario amplio." },
     ],
   },
 

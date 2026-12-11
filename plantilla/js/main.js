@@ -63,14 +63,113 @@
     </div>`;
   }
 
-  const SOCIAL_ICONS = { facebook: 'f', instagram: '📷', tiktok: '♪', twitter: '𝕏', linkedin: 'in', youtube: '▶' };
+  /* Ícono de Lucide por nombre (ver js/icons.js). Si el nombre no existe
+     se muestra tal cual, así un emoji o una letra siguen funcionando. */
+  function icon(name, label) {
+    const svg = window.ICONS && window.ICONS[name];
+    if (!svg) return name ? esc(name) : '';
+    const a11y = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
+    return `<svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${a11y}>${svg}</svg>`;
+  }
+
+  // Texto con ícono opcional: acepta "texto" o { icon, text } / { icon, label }
+  const withIcon = (item, key) => (typeof item === 'string'
+    ? esc(item)
+    : `${item.icon ? icon(item.icon) : ''}<span>${esc(item[key])}</span>`);
+
+  const SOCIAL_ICONS = { facebook: 'facebook', instagram: 'instagram', tiktok: 'music', twitter: '𝕏', linkedin: 'linkedin', youtube: 'youtube' };
   function socialLinks() {
     return Object.entries(CONFIG.social || {})
       .filter(([, url]) => url)
       .map(([p, url]) =>
-        `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p)}">${SOCIAL_ICONS[p] || esc(p[0])}</a>`)
+        `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p)}">${icon(SOCIAL_ICONS[p] || p[0])}</a>`)
       .join('');
   }
+
+  // Pestañas accesibles. Con un solo elemento se muestra sin pestañas.
+  let tabSeq = 0;
+  function tabs(list, renderPanel) {
+    if (list.length === 1) return renderPanel(list[0], 0);
+    const base = `tabs${++tabSeq}`;
+    return `<div class="tabs" data-tabs>
+      <div class="tab-list" role="tablist">${list.map((t, i) => `
+        <button type="button" role="tab" id="${base}-t${i}" aria-controls="${base}-p${i}"
+                aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${withIcon(t, 'label')}</button>`).join('')}
+      </div>
+      ${list.map((t, i) => `<div class="tab-panel" role="tabpanel" id="${base}-p${i}" aria-labelledby="${base}-t${i}"${i ? ' hidden' : ''}>${renderPanel(t, i)}</div>`).join('')}
+    </div>`;
+  }
+
+  function bindTabs() {
+    const select = (tab) => {
+      const root = tab.closest('[data-tabs]');
+      root.querySelectorAll('[role="tab"]').forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls'));
+        panel.hidden = !on;
+        if (on) panel.querySelectorAll('[data-chat]').forEach(playChat);
+      });
+    };
+    document.addEventListener('click', (e) => {
+      const tab = e.target.closest('[role="tab"]');
+      if (tab) select(tab);
+    });
+    document.addEventListener('keydown', (e) => {
+      const tab = e.target.closest('[role="tab"]');
+      if (!tab || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      const all = [...tab.parentElement.querySelectorAll('[role="tab"]')];
+      const next = all[(all.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length];
+      next.focus();
+      select(next);
+    });
+  }
+
+  /* ── Animación del chat: los mensajes aparecen uno por uno ── */
+  function playChat(phone) {
+    const msgs = [...phone.querySelectorAll('.chat-msg')];
+    const typing = phone.querySelector('.chat-typing');
+    const body = phone.querySelector('.chat-body');
+    const run = (phone._run = (phone._run || 0) + 1);   // cancela una animación anterior
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    msgs.forEach((m) => m.classList.toggle('is-shown', reduce));
+    typing.classList.remove('is-shown');
+    if (reduce) return;
+
+    let i = 0;
+    const next = () => {
+      if (phone._run !== run || i >= msgs.length) { typing.classList.remove('is-shown'); return; }
+      const m = msgs[i++];
+      const out = m.classList.contains('chat-msg--out');
+      typing.classList.toggle('is-shown', out);
+      body.scrollTop = body.scrollHeight;
+      setTimeout(() => {
+        if (phone._run !== run) return;
+        typing.classList.remove('is-shown');
+        m.classList.add('is-shown');
+        body.scrollTop = body.scrollHeight;
+        setTimeout(next, 700);
+      }, out ? 1300 : 600);
+    };
+    next();
+  }
+
+  function bindChats() {
+    const phones = document.querySelectorAll('[data-chat]');
+    if (!phones.length) return;
+    if (!('IntersectionObserver' in window)) { phones.forEach((p) => p.querySelectorAll('.chat-msg').forEach((m) => m.classList.add('is-shown'))); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        if (!en.target._run) playChat(en.target);   // si ya se reprodujo al cambiar de pestaña, no repetir
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.4 });
+    phones.forEach((p) => io.observe(p));
+  }
+
+  const faqForSEO = [];
 
   /* ════════════════════════════════════════════
      SECCIONES
@@ -93,7 +192,7 @@
             ${d.subtitle ? `<p class="hero-subtitle subtitle">${esc(d.subtitle)}</p>` : ''}
             <h1>${fmt(d.title || CONFIG.business.name)}</h1>
             ${d.text ? `<p class="hero-text">${fmt(d.text)}</p>` : ''}
-            ${has(d.features) ? `<div class="hero-features">${d.features.map((f) => `<div class="hero-feature-item">${esc(f)}</div>`).join('')}</div>` : ''}
+            ${has(d.features) ? `<div class="hero-features">${d.features.map((f) => `<div class="hero-feature-item">${withIcon(f, 'text')}</div>`).join('')}</div>` : ''}
             ${has(d.buttons) ? `<div class="hero-cta">${d.buttons.map((b, i) => button(b, i ? 'outline' : 'primary')).join('')}</div>` : ''}
           </div>
           ${media}
@@ -125,10 +224,11 @@
           ${sectionHeader(d)}
           <div class="services-grid">${d.items.map((s, i) => `
             <div class="card service-card reveal ${delay(i)}">
-              <div class="icon">${esc(s.icon)}</div>
+              <div class="icon">${icon(s.icon)}</div>
               <h3>${esc(s.title)}</h3>
               <p>${esc(s.description)}</p>
               ${s.price ? `<span class="price">${esc(s.price)}</span>` : ''}
+              ${s.button ? `<div class="service-card-action">${button(s.button)}</div>` : ''}
             </div>`).join('')}
           </div>
           ${d.button ? `<div class="section-actions reveal">${button(d.button)}</div>` : ''}
@@ -145,7 +245,7 @@
           ${sectionHeader(d)}
           <div class="services-page-grid">${items.map((s, i) => `
             <div class="card service-detail-card reveal ${delay(i)}">
-              <div class="card-header"><div class="icon">${esc(s.icon)}</div>
+              <div class="card-header"><div class="icon">${icon(s.icon)}</div>
                 <div><h3>${esc(s.title)}</h3>${s.price ? `<span class="price">${esc(s.price)}</span>` : ''}</div>
               </div>
               <p>${esc(s.description)}</p>
@@ -163,7 +263,7 @@
           ${sectionHeader(d)}
           <div class="why-grid">${d.items.map((w, i) => `
             <div class="card why-card reveal ${delay(i)}">
-              <div class="icon">${esc(w.icon)}</div><h3>${esc(w.title)}</h3><p>${esc(w.description)}</p>
+              <div class="icon">${icon(w.icon)}</div><h3>${esc(w.title)}</h3><p>${esc(w.description)}</p>
             </div>`).join('')}
           </div>
         </div>
@@ -178,7 +278,7 @@
           <div class="testimonials-grid">${d.items.map((t, i) => {
             const r = Math.max(0, Math.min(5, t.rating ?? 5));
             return `<div class="testimonial-card reveal ${delay(i)}">
-              <div class="testimonial-stars" aria-label="${r} de 5 estrellas">${'★'.repeat(r)}${'☆'.repeat(5 - r)}</div>
+              <div class="testimonial-stars" aria-label="${r} de 5 estrellas">${Array.from({ length: 5 }, (_, i) => `<span class="${i < r ? 'is-on' : ''}">${icon('star')}</span>`).join('')}</div>
               <p class="testimonial-text">"${esc(t.text)}"</p>
               <div class="testimonial-author">
                 <div class="testimonial-avatar">${esc((t.name || '?')[0])}</div>
@@ -197,9 +297,10 @@
         <div class="container">
           ${sectionHeader(d)}
           <div class="gallery-grid">${d.items.map((g) => `
-            <div class="gallery-item reveal">
+            <figure class="gallery-item reveal">
               <img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">
-            </div>`).join('')}
+              ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}
+            </figure>`).join('')}
           </div>
         </div>
       </section>`;
@@ -246,10 +347,10 @@
       const tel = c.phone ? `<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a>` : '';
       const mail = c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : '';
       const info = [
-        ['📍', 'Dirección', esc(c.address)],
-        ['📞', 'Teléfono', tel],
-        ['✉️', 'Email', mail],
-        ['🕐', 'Horario', esc(c.hours)],
+        ['map-pin', 'Dirección', esc(c.address)],
+        ['phone', 'Teléfono', tel],
+        ['mail', 'Email', mail],
+        ['clock', 'Horario', esc(c.hours)],
       ].filter(([, , v]) => v);
       const social = socialLinks();
       const showMap = d.map !== false && CONFIG.maps && CONFIG.maps.embedQuery && typeof renderMap === 'function';
@@ -261,14 +362,14 @@
             ${d.form === false ? '' : `<div class="contact-intro reveal">
               <h2>${fmt(d.formTitle || 'Envíanos un Mensaje')}</h2>
               <p>${fmt(d.formText || 'Completa el formulario y te responderemos lo antes posible.')}</p>
-              ${contactFormHTML()}
+              ${contactFormHTML(d)}
             </div>`}
             <div class="reveal">
               <div class="contact-info-card">
                 <h3>${esc(d.infoTitle || 'Información de Contacto')}</h3>
-                ${info.map(([icon, label, value]) => `
+                ${info.map(([name, label, value]) => `
                   <div class="contact-info-item">
-                    <div class="contact-info-icon">${icon}</div>
+                    <div class="contact-info-icon">${icon(name)}</div>
                     <div><h4>${label}</h4><p>${value}</p></div>
                   </div>`).join('')}
                 ${social ? `<div class="contact-social"><h4>Síguenos</h4><div class="footer-social">${social}</div></div>` : ''}
@@ -291,6 +392,145 @@
       </section>`;
     },
 
+    // Tarjetas de paquetes o planes con precio
+    pricing(d) {
+      if (!has(d.plans)) return '';
+      return `<section class="section pricing" id="${esc(d.id || 'paquetes')}">
+        <div class="container">
+          ${sectionHeader(d)}
+          <div class="pricing-grid">${d.plans.map((p, i) => `
+            <div class="pricing-card reveal ${delay(i)}${p.featured ? ' pricing-card--featured' : ''}">
+              ${p.badge ? `<span class="pricing-badge">${esc(p.badge)}</span>` : ''}
+              <h3>${esc(p.name)}</h3>
+              ${p.label ? `<p class="pricing-label">${esc(p.label)}</p>` : ''}
+              <div class="pricing-price">
+                <span class="pricing-amount">${esc(p.price)}</span>
+                ${p.priceNote ? `<span class="pricing-note">${esc(p.priceNote)}</span>` : ''}
+              </div>
+              ${p.monthly ? `<div class="pricing-monthly">+ <strong>${esc(p.monthly)}</strong>${p.monthlyNote ? ` ${esc(p.monthlyNote)}` : ''}</div>` : ''}
+              ${p.ideal ? `<p class="pricing-ideal">${fmt(p.ideal)}</p>` : ''}
+              ${has(p.features) ? `<ul class="check-list">${p.features.map((f) => `<li>${fmt(f)}</li>`).join('')}</ul>` : ''}
+              ${p.delivery ? `<p class="pricing-delivery">${icon('clock')}<span>${esc(p.delivery)}</span></p>` : ''}
+              ${button(p.button, p.featured ? 'primary' : 'dark')}
+            </div>`).join('')}
+          </div>
+          ${d.note ? `<p class="section-note reveal">${fmt(d.note)}</p>` : ''}
+          ${d.button ? `<div class="section-actions reveal">${button(d.button)}</div>` : ''}
+        </div>
+      </section>`;
+    },
+
+    // Tabla comparativa. Valores: true = ✓, false = —, o texto
+    compare(d) {
+      if (!has(d.columns) || !has(d.rows)) return '';
+      const hl = (i) => (i === d.highlight ? ' class="is-featured"' : '');
+      const cell = (v) => (v === true ? `<span class="yes">${icon('check', 'Sí')}</span>`
+        : v === false ? `<span class="no">${icon('minus', 'No')}</span>` : esc(v));
+      return `<section class="section section--alt" id="${esc(d.id || 'comparar')}">
+        <div class="container">
+          ${sectionHeader(d)}
+          <div class="compare-wrap reveal">
+            <table class="compare-table">
+              <thead><tr><td></td>${d.columns.map((c, i) => `<th scope="col"${hl(i)}>${esc(c)}</th>`).join('')}</tr></thead>
+              <tbody>${d.rows.map((r) => `<tr><th scope="row">${esc(r.label)}</th>${r.values.map((v, i) => `<td${hl(i)}>${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>
+          ${d.note ? `<p class="section-note reveal">${fmt(d.note)}</p>` : ''}
+        </div>
+      </section>`;
+    },
+
+    // Ejemplos de uso por giro, en pestañas
+    useCases(d) {
+      if (!has(d.tabs)) return '';
+      return `<section class="section" id="${esc(d.id || 'por-giro')}">
+        <div class="container">
+          ${sectionHeader(d)}
+          <div class="reveal">${tabs(d.tabs, (t) => `
+            <div class="usecase-grid">${(t.items || []).map((it) => `
+              <div class="card usecase-card">
+                ${it.tag ? `<span class="usecase-tag">${esc(it.tag)}</span>` : ''}
+                ${it.title ? `<h3>${fmt(it.title)}</h3>` : ''}
+                <p>${fmt(it.text)}</p>
+              </div>`).join('')}
+            </div>`)}
+          </div>
+        </div>
+      </section>`;
+    },
+
+    // Conversación de WhatsApp animada, una o varias en pestañas
+    chatDemo(d) {
+      if (!has(d.conversations)) return '';
+      const phone = (c) => {
+        const name = c.contact || CONFIG.business.name;
+        return `<div class="chat-phone" data-chat>
+          <div class="chat-header">
+            <div class="chat-avatar">${esc(name[0])}</div>
+            <div><div class="chat-name">${esc(name)}</div><div class="chat-status">en línea</div></div>
+          </div>
+          <div class="chat-body" aria-live="polite">${(c.messages || []).map((m) => `
+            <div class="chat-msg chat-msg--${m.from === 'client' ? 'in' : 'out'}">${fmt(m.text)}${m.time ? `<span class="chat-time">${esc(m.time)}</span>` : ''}</div>`).join('')}
+            <div class="chat-typing" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+        </div>`;
+      };
+      return `<section class="section section--alt" id="${esc(d.id || 'demo')}">
+        <div class="container">
+          ${sectionHeader(d)}
+          <div class="reveal">${tabs(d.conversations, (c) => `
+            <div class="chat-layout">
+              ${phone(c)}
+              <div class="chat-side">
+                ${c.title ? `<h3>${fmt(c.title)}</h3>` : ''}
+                ${has(c.points) ? `<ul class="check-list">${c.points.map((p) => `<li>${fmt(p)}</li>`).join('')}</ul>` : ''}
+                ${button(c.button)}
+              </div>
+            </div>`)}
+          </div>
+          ${d.note ? `<p class="section-note">${fmt(d.note)}</p>` : ''}
+        </div>
+      </section>`;
+    },
+
+    // Pasos o línea de tiempo
+    steps(d) {
+      if (!has(d.items)) return '';
+      return `<section class="section" id="${esc(d.id || 'proceso')}">
+        <div class="container">
+          ${sectionHeader(d)}
+          <ol class="steps">${d.items.map((st, i) => `
+            <li class="step reveal ${delay(i)}">
+              <span class="step-num" aria-hidden="true">${i + 1}</span>
+              <div>
+                ${st.tag ? `<span class="step-tag">${esc(st.tag)}</span>` : ''}
+                <h3>${fmt(st.title)}</h3>
+                ${st.text ? `<p>${fmt(st.text)}</p>` : ''}
+              </div>
+            </li>`).join('')}
+          </ol>
+          ${d.note ? `<p class="section-note reveal">${fmt(d.note)}</p>` : ''}
+        </div>
+      </section>`;
+    },
+
+    // Preguntas frecuentes (también se publican para Google como FAQPage)
+    faq(d) {
+      if (!has(d.items)) return '';
+      faqForSEO.push(...d.items);
+      return `<section class="section section--alt" id="${esc(d.id || 'preguntas')}">
+        <div class="container">
+          ${sectionHeader(d)}
+          <div class="faq-list">${d.items.map((f) => `
+            <details class="faq-item reveal">
+              <summary>${esc(f.q)}</summary>
+              <div class="faq-answer"><p>${fmt(f.a)}</p></div>
+            </details>`).join('')}
+          </div>
+        </div>
+      </section>`;
+    },
+
     // Encabezado de páginas internas (Servicios, Nosotros, Contacto…)
     pageHero(d) {
       return `<section class="page-hero">
@@ -304,43 +544,63 @@
   };
 
   /* ── Formulario de contacto ──
-     Con CONFIG.contact.formspreeId: se envía por correo (Formspree).
-     Sin él: arma el mensaje y abre WhatsApp. */
-  function contactFormHTML() {
-    const viaEmail = !!(CONFIG.contact && CONFIG.contact.formspreeId);
+     Envío por correo (Formspree) si hay CONFIG.contact.formspreeId y la sección no pide WhatsApp.
+     Si no, arma el mensaje con las respuestas y abre WhatsApp.
+     Campos propios: contactSection.fields = [{ name, label, type: text|tel|email|select|textarea, options, required, placeholder, waLabel }]
+     waLabel: etiqueta corta para el mensaje de WhatsApp (si no, usa label) */
+  let formCfg = null;
+
+  function contactFormHTML(d) {
+    const viaEmail = d.sendVia !== 'whatsapp' && !!(CONFIG.contact && CONFIG.contact.formspreeId);
+    const fields = d.fields || [
+      { name: 'name', label: 'Nombre completo', required: true, placeholder: 'Tu nombre' },
+      ...(viaEmail ? [{ name: 'email', label: 'Correo electrónico', type: 'email', required: true, placeholder: 'tu@correo.com' }] : []),
+      { name: 'phone', label: 'Teléfono', type: 'tel', placeholder: '618 000 0000' },
+      { name: 'message', label: 'Mensaje', type: 'textarea', required: true, placeholder: '¿En qué te podemos ayudar?' },
+    ];
+    formCfg = { fields, viaEmail, intro: d.waIntro || 'Hola, vi su sitio web.' };
+
+    const field = (f) => {
+      const id = `cf-${f.name}`;
+      const attrs = `id="${id}" name="${esc(f.name)}"${f.required ? ' required' : ''}${f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : ''}`;
+      const input = f.type === 'select'
+        ? `<select ${attrs}><option value="">Elige una opción</option>${(f.options || []).map((o) => `<option>${esc(o)}</option>`).join('')}</select>`
+        : f.type === 'textarea'
+          ? `<textarea ${attrs} rows="${f.rows || 4}"></textarea>`
+          : `<input type="${esc(f.type || 'text')}" ${attrs}>`;
+      return `<div class="form-group"><label for="${id}">${esc(f.label)}${f.required ? ' *' : ''}</label>${input}</div>`;
+    };
+
     return `<form id="contact-form" novalidate>
-      <div class="form-group"><label for="cf-name">Nombre completo *</label>
-        <input type="text" id="cf-name" name="name" placeholder="Tu nombre" required></div>
-      ${viaEmail ? `<div class="form-group"><label for="cf-email">Correo electrónico *</label>
-        <input type="email" id="cf-email" name="email" placeholder="tu@correo.com" required></div>` : ''}
-      <div class="form-group"><label for="cf-phone">Teléfono${viaEmail ? ' (opcional)' : ''}</label>
-        <input type="tel" id="cf-phone" name="phone" placeholder="618 000 0000"></div>
-      <div class="form-group"><label for="cf-message">Mensaje *</label>
-        <textarea id="cf-message" name="message" rows="5" placeholder="¿En qué te podemos ayudar?" required></textarea></div>
-      <button type="submit" class="btn ${viaEmail ? 'btn-primary' : 'btn-whatsapp'}">${viaEmail ? 'Enviar Mensaje →' : 'Enviar por WhatsApp →'}</button>
+      ${fields.map(field).join('')}
+      <button type="submit" class="btn ${viaEmail ? 'btn-primary' : 'btn-whatsapp'}">${esc(d.submitText || (viaEmail ? 'Enviar Mensaje →' : 'Enviar por WhatsApp →'))}</button>
       <div class="form-message" role="status"></div>
     </form>`;
   }
 
   function bindContactForm() {
     const form = document.getElementById('contact-form');
-    if (!form) return;
+    if (!form || !formCfg) return;
     const msgEl = form.querySelector('.form-message');
     const show = (type, text) => { msgEl.className = `form-message ${type}`; msgEl.textContent = text; };
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = Object.fromEntries(new FormData(form));
-      if (!data.name.trim() || !data.message.trim()) return show('error', 'Por favor escribe tu nombre y tu mensaje.');
+      const missing = formCfg.fields.find((f) => f.required && !String(data[f.name] || '').trim());
+      if (missing) { form.querySelector(`[name="${missing.name}"]`).focus(); return show('error', `Por favor llena: ${missing.label}.`); }
+      if ('email' in data && data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return show('error', 'Por favor ingresa un correo electrónico válido.');
 
-      // Sin Formspree: abrir WhatsApp con el mensaje armado
-      if (!CONFIG.contact.formspreeId) {
-        const text = `Hola, soy ${data.name.trim()}.${data.phone ? ` Mi teléfono: ${data.phone}.` : ''}\n${data.message.trim()}`;
-        window.open(waLink(text), '_blank', 'noopener');
+      // Por WhatsApp: una línea por respuesta
+      if (!formCfg.viaEmail) {
+        const lines = formCfg.fields
+          .filter((f) => String(data[f.name] || '').trim())
+          .map((f) => `${f.waLabel || f.label}: ${String(data[f.name]).trim()}`);
+        window.open(waLink([formCfg.intro, ...lines].join('\n')), '_blank', 'noopener');
+        show('success', 'Se abrió WhatsApp con tu mensaje. Solo falta enviarlo.');
         return;
       }
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '')) return show('error', 'Por favor ingresa un correo electrónico válido.');
       const btn = form.querySelector('button[type="submit"]');
       const original = btn.textContent;
       btn.textContent = 'Enviando...';
@@ -375,10 +635,18 @@
     set('--text-primary', t.textPrimary);
     set('--text-secondary', t.textSecondary);
     set('--white', t.white);
+    set('--surface-alt', t.surfaceAlt);
+    set('--border', t.borderColor);
+    set('--text-light', t.textLight);
+    set('--black', t.darkColor);
+    set('--on-dark-bg', t.onDarkBg);
+    set('--on-dark-text', t.onDarkText);
     if (t.gradientStart && t.gradientEnd) {
       set('--gradient', `linear-gradient(135deg, ${t.gradientStart}, ${t.gradientEnd})`);
       set('--gradient-hero', `linear-gradient(160deg, ${t.gradientStart} 0%, ${t.gradientEnd} 50%, ${t.primaryDark || t.gradientEnd} 100%)`);
     }
+    // Fondo de hero y secciones oscuras independiente de los botones
+    if (t.heroStart && t.heroEnd) set('--gradient-hero', `linear-gradient(160deg, ${t.heroStart} 0%, ${t.heroEnd} 100%)`);
   }
 
   const fileOf = (href) => (href || '').split('#')[0].split('/').pop();
@@ -429,7 +697,7 @@
     const c = CONFIG.contact || {};
     const services = (CONFIG.services && CONFIG.services.items) || [];
     const servicesHref = (CONFIG.services && CONFIG.services.href) || '#servicios';
-    const contactItems = [['📍', c.address], ['📞', c.phone], ['✉️', c.email], ['🕐', c.hours]].filter(([, v]) => v);
+    const contactItems = [['map-pin', c.address], ['phone', c.phone], ['mail', c.email], ['clock', c.hours]].filter(([, v]) => v);
     const social = socialLinks();
 
     footer.innerHTML = `
@@ -450,7 +718,7 @@
           </div>` : '<div></div>'}
           <div>
             <h4>Contacto</h4>
-            <ul class="footer-contact">${contactItems.map(([icon, v]) => `<li><span class="icon-contact">${icon}</span><span>${esc(v)}</span></li>`).join('')}</ul>
+            <ul class="footer-contact">${contactItems.map(([name, v]) => `<li><span class="icon-contact">${icon(name)}</span><span>${esc(v)}</span></li>`).join('')}</ul>
           </div>
         </div>
         <div class="footer-bottom">
@@ -464,15 +732,15 @@
   function buildFloating(hasGallery) {
     const extra = [];
     if (typeof renderWhatsAppFloat === 'function') extra.push(renderWhatsAppFloat(CONFIG));
-    extra.push('<button class="back-to-top" aria-label="Volver arriba">↑</button>');
+    extra.push(`<button class="back-to-top" aria-label="Volver arriba">${icon('arrow-up')}</button>`);
     if (hasGallery) {
       extra.push(`<div class="lightbox" role="dialog" aria-label="Vista ampliada de imagen">
-        <button class="lightbox-close" aria-label="Cerrar">✕</button><img src="" alt=""></div>`);
+        <button class="lightbox-close" aria-label="Cerrar">${icon('x')}</button><img src="" alt=""></div>`);
     }
     const k = CONFIG.cookies;
     if (k && k.message && store.get('cookiesAccepted') === null) {
       extra.push(`<div class="cookie-banner" role="region" aria-label="Aviso de cookies"><div class="cookie-inner">
-        <p>🍪 ${esc(k.message)}</p>
+        <p>${icon('cookie')}<span>${esc(k.message)}</span></p>
         <div class="cookie-btns"><button class="cookie-accept">${esc(k.acceptText || 'Aceptar')}</button><button class="cookie-reject">${esc(k.rejectText || 'Rechazar')}</button></div>
       </div></div>`);
     }
@@ -532,6 +800,18 @@
       const s = document.createElement('script');
       s.type = 'application/ld+json';
       s.textContent = JSON.stringify(data);
+      document.head.appendChild(s);
+    }
+
+    if (seo.jsonLd !== false && faqForSEO.length) {
+      const strip = (t) => String(t).replace(/[[\]*]/g, '');
+      const s = document.createElement('script');
+      s.type = 'application/ld+json';
+      s.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqForSEO.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })),
+      });
       document.head.appendChild(s);
     }
 
@@ -600,6 +880,8 @@
       e.target.closest('.service-detail-card')?.querySelector('.details')?.classList.toggle('open');
     });
 
+    bindTabs();
+    bindChats();
     observeReveals();
   }
 

@@ -62,7 +62,12 @@ window.CONFIG = {
     subtitle: "/ Consultorio dental · Durango, Dgo.",
     title: "TU SONRISA,\nEN [BUENAS MANOS]",
     text: "Atención dental para toda la familia. Agenda tu cita por WhatsApp en menos de un minuto.",
-    features: ["🦷 Limpieza y prevención", "✨ Estética dental", "😁 Ortodoncia", "💬 Citas por WhatsApp"],
+    features: [
+      { icon: "toothbrush", text: "Limpieza y prevención" },
+      { icon: "sparkles", text: "Estética dental" },
+      { icon: "smile", text: "Ortodoncia" },
+      { icon: "message-circle", text: "Citas por WhatsApp" },
+    ],
     buttons: [
       { text: "Agendar cita por WhatsApp →", whatsapp: "Hola, quiero agendar una cita." },
       { text: "Ver tratamientos", href: "#servicios", style: "outline" },
@@ -78,12 +83,12 @@ window.CONFIG = {
     text: "Precios de referencia. El costo final se confirma en tu valoración.",
     href: "#servicios",
     items: [
-      { icon: "🪥", title: "Limpieza dental", price: "", description: "Eliminamos sarro y manchas para prevenir caries y problemas de encías." },
-      { icon: "🦷", title: "Resinas", price: "", description: "Restauraciones del color de tu diente para reparar caries o fracturas." },
-      { icon: "😁", title: "Ortodoncia", price: "Valoración", description: "Brackets y alineadores para corregir la posición de tus dientes." },
-      { icon: "✨", title: "Blanqueamiento", price: "", description: "Dientes más blancos con un tratamiento seguro en consultorio." },
-      { icon: "🩺", title: "Extracciones", price: "", description: "Extracciones simples y de muelas del juicio con atención cuidadosa." },
-      { icon: "👶", title: "Odontopediatría", price: "", description: "Atención amable para que los niños pierdan el miedo al dentista." },
+      { icon: "toothbrush", title: "Limpieza dental", price: "", description: "Eliminamos sarro y manchas para prevenir caries y problemas de encías." },
+      { icon: "shield-check", title: "Resinas", price: "", description: "Restauraciones del color de tu diente para reparar caries o fracturas." },
+      { icon: "smile", title: "Ortodoncia", price: "Valoración", description: "Brackets y alineadores para corregir la posición de tus dientes." },
+      { icon: "sparkles", title: "Blanqueamiento", price: "", description: "Dientes más blancos con un tratamiento seguro en consultorio." },
+      { icon: "stethoscope", title: "Extracciones", price: "", description: "Extracciones simples y de muelas del juicio con atención cuidadosa." },
+      { icon: "baby", title: "Odontopediatría", price: "", description: "Atención amable para que los niños pierdan el miedo al dentista." },
     ],
   },
 
@@ -91,10 +96,10 @@ window.CONFIG = {
     subtitle: "¿Por qué con nosotros?",
     title: "Tu visita, [sin complicaciones]",
     items: [
-      { icon: "💬", title: "Citas por WhatsApp", description: "Escríbenos y te confirmamos horario sin llamadas." },
-      { icon: "⏰", title: "Recordatorio de cita", description: "Te avisamos un día antes para que no se te pase." },
-      { icon: "💳", title: "Formas de pago", description: "Efectivo, tarjeta y transferencia." },
-      { icon: "📍", title: "En Durango", description: "Fácil de llegar, con estacionamiento cerca." },
+      { icon: "message-circle", title: "Citas por WhatsApp", description: "Escríbenos y te confirmamos horario sin llamadas." },
+      { icon: "alarm-clock", title: "Recordatorio de cita", description: "Te avisamos un día antes para que no se te pase." },
+      { icon: "credit-card", title: "Formas de pago", description: "Efectivo, tarjeta y transferencia." },
+      { icon: "map-pin", title: "En Durango", description: "Fácil de llegar, con estacionamiento cerca." },
     ],
   },
 

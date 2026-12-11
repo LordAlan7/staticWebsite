@@ -62,7 +62,12 @@ window.CONFIG = {
     subtitle: "/ Venta y renta · Durango, Dgo.",
     title: "ENCUENTRA\nTU PRÓXIMO\n[HOGAR]",
     text: "Casas, departamentos y terrenos en Durango. Dinos qué buscas y te mandamos opciones por WhatsApp.",
-    features: ["🏠 Casas en venta", "🔑 Rentas", "🌳 Terrenos", "💬 Asesoría por WhatsApp"],
+    features: [
+      { icon: "house", text: "Casas en venta" },
+      { icon: "key-round", text: "Rentas" },
+      { icon: "trees", text: "Terrenos" },
+      { icon: "message-circle", text: "Asesoría por WhatsApp" },
+    ],
     buttons: [
       { text: "Busco una propiedad →", whatsapp: "Hola, busco una propiedad. Me interesa: (compra / renta), zona: , presupuesto: " },
       { text: "Quiero vender mi casa", whatsapp: "Hola, quiero vender mi propiedad.", style: "outline" },
@@ -77,12 +82,12 @@ window.CONFIG = {
     title: "Te acompañamos en [cada paso]",
     href: "#servicios",
     items: [
-      { icon: "🏠", title: "Compra", price: "", description: "Te ayudamos a encontrar la casa ideal según tu presupuesto y zona." },
-      { icon: "🔑", title: "Renta", price: "", description: "Opciones de renta verificadas, con contrato claro." },
-      { icon: "📢", title: "Vende tu propiedad", price: "", description: "Fotografía, publicación y atención de interesados por ti." },
-      { icon: "🏦", title: "Créditos", price: "", description: "Te orientamos con INFONAVIT, FOVISSSTE y crédito bancario." },
-      { icon: "📄", title: "Trámites", price: "", description: "Acompañamiento en escrituras, avalúos y firma." },
-      { icon: "📐", title: "Valuación", price: "", description: "Te decimos cuánto vale tu propiedad en el mercado actual." },
+      { icon: "house", title: "Compra", price: "", description: "Te ayudamos a encontrar la casa ideal según tu presupuesto y zona." },
+      { icon: "key-round", title: "Renta", price: "", description: "Opciones de renta verificadas, con contrato claro." },
+      { icon: "megaphone", title: "Vende tu propiedad", price: "", description: "Fotografía, publicación y atención de interesados por ti." },
+      { icon: "landmark", title: "Créditos", price: "", description: "Te orientamos con INFONAVIT, FOVISSSTE y crédito bancario." },
+      { icon: "file-text", title: "Trámites", price: "", description: "Acompañamiento en escrituras, avalúos y firma." },
+      { icon: "ruler", title: "Valuación", price: "", description: "Te decimos cuánto vale tu propiedad en el mercado actual." },
     ],
   },
 
@@ -90,10 +95,10 @@ window.CONFIG = {
     subtitle: "¿Por qué con nosotros?",
     title: "Comprar o rentar, [sin vueltas]",
     items: [
-      { icon: "💬", title: "Respuesta inmediata", description: "Te mandamos fotos, precio y requisitos por WhatsApp." },
-      { icon: "📅", title: "Visitas a tu horario", description: "Agenda la visita cuando te quede mejor." },
-      { icon: "🔍", title: "Opciones a tu medida", description: "Solo te enviamos lo que se ajusta a lo que buscas." },
-      { icon: "📍", title: "Conocemos Durango", description: "Te orientamos sobre zonas, servicios y plusvalía." },
+      { icon: "message-circle", title: "Respuesta inmediata", description: "Te mandamos fotos, precio y requisitos por WhatsApp." },
+      { icon: "calendar", title: "Visitas a tu horario", description: "Agenda la visita cuando te quede mejor." },
+      { icon: "search", title: "Opciones a tu medida", description: "Solo te enviamos lo que se ajusta a lo que buscas." },
+      { icon: "map-pin", title: "Conocemos Durango", description: "Te orientamos sobre zonas, servicios y plusvalía." },
     ],
   },
 

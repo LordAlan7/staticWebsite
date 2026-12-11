@@ -15,6 +15,7 @@ staticWebsite/
 │   ├── config.js            ← configuración genérica de ejemplo
 │   ├── css/styles.css       ← estilos (también los usa el sitio HOWL)
 │   ├── js/main.js           ← motor: construye todo desde config.js
+│   ├── js/icons.js          ← íconos Lucide (se usan por nombre en config)
 │   ├── js/whatsapp.js       ← botón flotante de WhatsApp
 │   ├── js/maps.js           ← mapa de Google (sin clave de API)
 │   ├── presets/             ← dental.js, clinica.js, inmobiliaria.js
@@ -100,6 +101,12 @@ pages: {
 | `contact` | Formulario, datos de contacto y mapa | `contactSection` y `contact` |
 | `cta` | Llamada a la acción final | `cta` |
 | `pageHero` | Encabezado de una página interna | se escribe en `pages` |
+| `pricing` | Tarjetas de paquetes con precio, lista y botón | `pricing.plans` |
+| `compare` | Tabla comparativa (`true` = ✓, `false` = —, o texto) | `compare` |
+| `useCases` | Ejemplos por giro en pestañas | `useCases.tabs` |
+| `chatDemo` | Conversación de WhatsApp animada, en pestañas | `chatDemo.conversations` |
+| `steps` | Pasos o línea de tiempo | `steps.items` |
+| `faq` | Preguntas frecuentes (también se publican para Google) | `faq.items` |
 
 ### Botones
 
@@ -115,13 +122,28 @@ pages: {
 - `*texto*` → cursiva y negrita
 - `\n` → salto de línea
 
+### Íconos
+
+Se usan los íconos de [Lucide](https://lucide.dev/icons) por nombre, en `services`, `whyUs`, `hero.features` y en las pestañas (`useCases.tabs`, `chatDemo.conversations`):
+
+```js
+{ icon: "map-pin", title: "Local en Durango", description: "..." }
+features: [{ icon: "bot", text: "Asistente de WhatsApp 24/7" }]
+{ icon: "house", label: "Inmobiliaria", ... }   // pestaña
+```
+
+Disponibles: los que están en `plantilla/js/icons.js`. Para agregar uno, búscalo en lucide.dev, copia lo que va **dentro** de su `<svg>` y agrégalo a ese archivo con su nombre. Si un nombre no existe, se muestra el texto tal cual.
+
 ### Otras opciones
 
 - `demo`: texto del aviso de demostración, o `false` para un cliente real.
 - `contact.formspreeId`: si tiene valor, el formulario envía un correo con Formspree. Si está vacío, abre WhatsApp con el mensaje.
+- `contactSection.fields`: campos propios del formulario (texto, teléfono, lista de opciones, área de texto). Con `sendVia: "whatsapp"` siempre se envía por WhatsApp, una línea por respuesta. Ver el formulario de diagnóstico en `config.js` de HOWL.
+- En las tarjetas de `services` cada elemento puede llevar su propio `button`.
+- En `gallery`, cada imagen puede llevar `caption` (pie de foto).
 - `seo.schemaType`: tipo de negocio para Google (`Dentist`, `MedicalClinic`, `RealEstateAgent`, `Restaurant`, `LocalBusiness`…).
 - `cookies`: `null` para no mostrar el aviso. Solo hace falta si el sitio usa cookies, por ejemplo Google Analytics.
-- `theme`: colores del sitio.
+- `theme`: colores del sitio. Básicos: `primaryColor`, `primaryLight`, `primaryDark`, `accentColor`, `gradientStart`/`gradientEnd` (botones y resaltados), `surfaceColor`, `textPrimary`, `textSecondary`. Opcionales: `heroStart`/`heroEnd` (fondo del hero y de las secciones oscuras), `surfaceAlt`, `borderColor`, `textLight`, `darkColor` (pie de página), `onDarkBg`/`onDarkText` (botón principal sobre fondo oscuro).
 - `business.logo`: si está vacío, se muestra el nombre como texto.
 
 ## Publicar cambios del sitio HOWL

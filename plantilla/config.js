@@ -83,7 +83,12 @@ window.CONFIG = {
     subtitle: "/ Durango, Dgo.",
     title: "EL NOMBRE O LA\nPROMESA DE\nTU [NEGOCIO]",
     text: "Una frase corta que diga qué ofreces y por qué elegirte.",
-    features: ["✦ Beneficio uno", "📍 Ubicación céntrica", "💬 Atención por WhatsApp", "🕐 Horario amplio"],
+    features: [
+      { icon: "sparkles", text: "Beneficio uno" },
+      { icon: "map-pin", text: "Ubicación céntrica" },
+      { icon: "message-circle", text: "Atención por WhatsApp" },
+      { icon: "clock", text: "Horario amplio" },
+    ],
     buttons: [
       { text: "Escríbenos por WhatsApp →", whatsapp: "" },
       { text: "Ver servicios", href: "#servicios", style: "outline" },
@@ -99,9 +104,9 @@ window.CONFIG = {
     text: "Una línea que resuma los servicios.",
     href: "#servicios",
     items: [
-      { icon: "⭐", title: "Servicio uno", description: "Descripción breve del servicio.", price: "" },
-      { icon: "⭐", title: "Servicio dos", description: "Descripción breve del servicio.", price: "" },
-      { icon: "⭐", title: "Servicio tres", description: "Descripción breve del servicio.", price: "" },
+      { icon: "star", title: "Servicio uno", description: "Descripción breve del servicio.", price: "" },
+      { icon: "star", title: "Servicio dos", description: "Descripción breve del servicio.", price: "" },
+      { icon: "star", title: "Servicio tres", description: "Descripción breve del servicio.", price: "" },
     ],
   },
 
@@ -109,9 +114,9 @@ window.CONFIG = {
     subtitle: "¿Por qué elegirnos?",
     title: "Lo que nos [distingue]",
     items: [
-      { icon: "🤝", title: "Trato cercano", description: "Atención personal en cada visita." },
-      { icon: "📍", title: "En Durango", description: "Fácil de encontrar y con estacionamiento cerca." },
-      { icon: "💬", title: "Respuesta rápida", description: "Escríbenos por WhatsApp y te respondemos en horario hábil." },
+      { icon: "handshake", title: "Trato cercano", description: "Atención personal en cada visita." },
+      { icon: "map-pin", title: "En Durango", description: "Fácil de encontrar y con estacionamiento cerca." },
+      { icon: "message-circle", title: "Respuesta rápida", description: "Escríbenos por WhatsApp y te respondemos en horario hábil." },
     ],
   },
 
